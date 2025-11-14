@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfterFall RP - DarkRP Apocalypse | Serveur Garry's Mod</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="description" content="AfterFall RP - Serveur DarkRP Apocalypse sur Garry's Mod. 5 ans après la chute... seuls les survivants restent.">
+    <meta property="og:title" content="AfterFall RP - DarkRP Apocalypse">
+    <meta property="og:description" content="Rejoins notre serveur DarkRP zombie et teste tes compétences de survie !">
+    <meta property="og:image" content="https://votre-site.com/preview.jpg">
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="zombie-icon">🧟</div>
+            <div class="loading-text">Chargement d'AfterFall RP...</div>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="logo.png" alt="AfterFall RP" class="logo">
+                <span class="brand-text">AfterFall RP</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Accueil</a></li>
+                <li><a href="#server" class="nav-link">Serveur</a></li>
+                <li><a href="#rules" class="nav-link">Règles</a></li>
+                <li><a href="#jobs" class="nav-link">Métiers</a></li>
+                <li><a href="#staff" class="nav-link">Staff</a></li>
+                <li><a href="#leaderboard" class="nav-link">Classements</a></li>
+                <li><a href="#discord" class="nav-link discord-btn">Discord</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <video autoplay muted loop class="hero-video">
+                <source src="background-video.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-main">AFTERFALL RP</span>
+                    <span class="title-sub">DarkRP Apocalypse</span>
+                </h1>
+                <p class="hero-description">5 ans après la chute... seuls les survivants restent.</p>
+                <p class="hero-subtitle">Survivras-tu à l'apocalypse zombie ?</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="copyServerIP()">
+                        <span class="btn-icon">🎮</span>
+                        Rejoindre le serveur
+                    </button>
+                    <a href="https://discord.gg/afterfall" class="btn btn-secondary">
+                        <span class="btn-icon">💬</span>
+                        Discord
+                    </a>
+                </div>
+            </div>
+            <div class="server-status-card" id="serverStatus">
+                <div class="status-header">
+                    <div class="status-indicator" id="statusIndicator"></div>
+                    <span class="status-text" id="statusText">Vérification...</span>
+                </div>
+                <div class="server-info">
+                    <div class="info-item">
+                        <span class="info-label">Joueurs</span>
+                        <span class="info-value" id="playerCount">--/--</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Map</span>
+                        <span class="info-value" id="currentMap">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">IP</span>
+                        <span class="info-value server-ip">82.120.26.78:27015</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <section id="server" class="server-section">
+        <div class="container">
+            <h2 class="section-title">🎮 Informations Serveur</h2>
+            <div class="server-grid">
+                <div class="server-card">
+                    <div class="card-icon">📊</div>
+                    <h3>Statistiques en temps réel</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalPlayers">--</span>
+                            <span class="stat-label">Joueurs connectés</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="serverUptime">--</span>
+                            <span class="stat-label">Uptime</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">32</span>
+                            <span class="stat-label">Slots maximum</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">128</span>
+                            <span class="stat-label">Tick rate</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="server-card">
+                    <div class="card-icon">🔧</div>
+                    <h3>Configuration technique</h3>
+                    <div class="tech-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">CPU</span>
+                            <span class="spec-value">Intel Xeon E5-2690</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">RAM</span>
+                            <span class="spec-value">16 GB DDR4</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Stockage</span>
+                            <span class="spec-value">SSD NVMe 1TB</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Réseau</span>
+                            <span class="spec-value">1 Gbps</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="server-card">
+                    <div class="card-icon">🌍</div>
+                    <h3>Comment rejoindre</h3>
+                    <div class="join-methods">
+                        <div class="method">
+                            <strong>Méthode 1 - Console</strong>
+                            <div class="code-block">
+                                <code>connect 82.120.26.78:27015</code>
+                                <button class="copy-btn" onclick="copyToClipboard('connect 82.120.26.78:27015')">📋</button>
+                            </div>
+                        </div>
+                        <div class="method">
+                            <strong>Méthode 2 - Steam</strong>
+                            <p>Ajouter aux favoris dans Garry's Mod</p>
+                        </div>
+                        <div class="method">
+                            <strong>Méthode 3 - Lien direct</strong>
+                            <a href="steam://connect/82.120.26.78:27015" class="steam-connect-btn">
+                                <span>🎮</span>
+                                Connexion automatique
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="server-card">
+                    <div class="card-icon">📦</div>
+                    <h3>Addons requis</h3>
+                    <div class="addons-list">
+                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=VOTRE_ID" class="addon-link">
+                            <span class="addon-icon">📚</span>
+                            <div class="addon-info">
+                                <strong>Collection Steam</strong>
+                                <span>Tous les addons du serveur</span>
+                            </div>
+                        </a>
+                        <a href="https://gmodcontent.com" class="addon-link">
+                            <span class="addon-icon">🎨</span>
+                            <div class="addon-info">
+                                <strong>CSS Content</strong>
+                                <span>Textures Counter-Strike</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rules" class="rules-section">
+        <div class="container">
+            <h2 class="section-title">📋 Règlement du serveur</h2>
+            <div class="rules-container">
+                <div class="rules-nav">
+                    <button class="rule-tab active" data-tab="general">Général</button>
+                    <button class="rule-tab" data-tab="zombie">Zombies</button>
+                    <button class="rule-tab" data-tab="survivor">Survivants</button>
+                    <button class="rule-tab" data-tab="sanctions">Sanctions</button>
+                </div>
+                
+                <div class="rules-content">
+                    <div class="rule-panel active" id="general">
+                        <div class="rule-category">
+                            <h3>🎭 Roleplay général</h3>
+                            <div class="rule-item">
+                                <span class="rule-number">1.</span>
+                                <div class="rule-text">
+                                    <strong>Respect du RP</strong>
+                                    <p>Restez toujours dans votre personnage. Le métagaming est strictement interdit.</p>
+                                </div>
+                            </div>
+                            <div class="rule-item">
+                                <span class="rule-number">2.</span>
+                                <div class="rule-text">
+                                    <strong>Communication</strong>
+                                    <p>Utilisez le chat vocal avec modération. Pas de musique ou de bruits parasites.</p>
+                                </div>
+                            </div>
+                            <div class="rule-item">
+                                <span class="rule-number">3.</span>
+                                <div class="rule-text">
+                                    <strong>Respect des joueurs</strong>
+                                    <p>Aucune discrimination, insulte ou comportement toxique toléré.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rule-panel" id="zombie">
+                        <div class="rule-category">
+                            <h3>🧟 Règles zombies</h3>
+                            <div class="rule-item">
+                                <span class="rule-number">1.</span>
+                                <div class="rule-text">
+                                    <strong>Infection libre</strong>
+                                    <p>Les zombies peuvent attaquer sans raison RP. Votre objectif : infecter.</p>
+                                </div>
+                            </div>
+                            <div class="rule-item">
+                                <span class="rule-number">2.</span>
+                                <div class="rule-text">
+                                    <strong>Communication limitée</strong>
+                                    <p>Pas de chat vocal en zombie. Utilisez uniquement les sons de zombie.</p>
+                                </div>
+                            </div>
+                            <div class="rule-item">
+                                <span class="rule-number">3.</span>
+                                <div class="rule-text">
+                                    <strong>Zones interdites</strong>
+                                    <p>Respectez les safe zones définies par les admins.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rule-panel" id="survivor">
+                        <div class="rule-category">
+                            <h3>🛡️ Règles survivants</h3>
+                            <div class="rule-item">
+                                <span class="rule-number">1.</span>
+                                <div class="rule-text">
+                                    <strong>Coopération</strong>
+                                    <p>Travaillez ensemble pour survivre. L'entraide est encouragée.</p>
+                                </div>
+                            </div>
+                            <div class="rule-item">
+                                <span class="rule-number">2.</span>
+                                <div class="rule-text">
+                                    <strong>Construction</strong>
+                                    <p>Vous pouvez construire des abris et barricades pour vous protéger.</p>
+                                </div>
+                            </div>
+                            <div class="rule-item">
+                                <span class="rule-number">3.</span>
+                                <div class="rule-text">
+                                    <strong>Ressources</strong>
+                                    <p>Gérez vos ressources avec intelligence. Nourriture et munitions sont limitées.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rule-panel" id="sanctions">
+                        <div class="rule-category">
+                            <h3>⚖️ Système de sanctions</h3>
+                            <div class="sanctions-grid">
+                                <div class="sanction-card">
+                                    <div class="sanction-level warn">WARN</div>
+                                    <div class="sanction-reasons">
+                                        <p>• Non-respect RP mineur</p>
+                                        <p>• Mic spam</p>
+                                        <p>• Props abuse léger</p>
+                                    </div>
+                                </div>
+                                <div class="sanction-card">
+                                    <div class="sanction-level kick">KICK</div>
+                                    <div class="sanction-reasons">
+                                        <p>• 3 warns</p>
+                                        <p>• RDM répété</p>
+                                        <p>• Insultes</p>
+                                    </div>
+                                </div>
+                                <div class="sanction-card">
+                                    <div class="sanction-level ban">BAN</div>
+                                    <div class="sanction-reasons">
+                                        <p>• Hack/Cheat</p>
+                                        <p>• Discrimination</p>
+                                        <p>• Récidive après kick</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="jobs" class="jobs-section">
+        <div class="container">
+            <h2 class="section-title">💼 Métiers disponibles</h2>
+            <div class="jobs-filter">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="survivor">Survivants</button>
+                <button class="filter-btn" data-filter="zombie">Zombies</button>
+                <button class="filter-btn" data-filter="special">Spéciaux</button>
+            </div>
+            <div class="jobs-grid">
+                <div class="job-card survivor" data-category="survivor">
+                    <div class="job-header">
+                        <div class="job-icon">🏃</div>
+                        <div class="job-title">
+                            <h3>Survivant Civil</h3>
+                            <span class="job-salary">50\$/min</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <p>Citoyen ordinaire qui tente de survivre à l'apocalypse avec les moyens du bord.</p>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Armes</span>
+                            <span class="detail-value">Crowbar, Pistol</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Slots</span>
+                            <span class="detail-value">Illimité</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Spécialité</span>
+                            <span class="detail-value">Débrouillardise</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="job-card survivor" data-category="survivor">
+                    <div class="job-header">
+                        <div class="job-icon">🪖</div>
+                        <div class="job-title">
+                            <h3>Militaire</h3>
+                            <span class="job-salary">100\$/min</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <p>Ancien soldat avec formation militaire et accès à l'équipement lourd.</p>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Armes</span>
+                            <span class="detail-value">M4A1, Shotgun, Grenades</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Slots</span>
+                            <span class="detail-value">4 maximum</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Spécialité</span>
+                            <span class="detail-value">Combat tactique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="job-card special" data-category="special">
+                    <div class="job-header">
+                        <div class="job-icon">⚕️</div>
+                        <div class="job-title">
+                            <h3>Médecin</h3>
+                            <span class="job-salary">75\$/min</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <p>Professionnel de santé capable de soigner les blessures et l'infection zombie.</p>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Armes</span>
+                            <span class="detail-value">Pistol, Kit médical</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Slots</span>
+                            <span class="detail-value">2 maximum</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Spécialité</span>
+                            <span class="detail-value">Soigner l'infection</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="job-card special" data-category="special">
+                    <div class="job-header">
+                        <div class="job-icon">🔧</div>
+                        <div class="job-title">
+                            <h3>Ingénieur</h3>
+                            <span class="job-salary">80\$/min</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <p>Expert en construction et réparation, essentiel pour fortifier les abris.</p>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Armes</span>
+                            <span class="detail-value">Toolgun, Physgun</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Slots</span>
+                            <span class="detail-value">3 maximum</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Spécialité</span>
+                            <span class="detail-value">Construction avancée</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="job-card zombie" data-category="zombie">
+                    <div class="job-header">
+                        <div class="job-icon">🧟</div>
+                        <div class="job-title">
+                            <h3>Zombie Lent</h3>
+                            <span class="job-salary">0\$/min</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <p>Zombie classique, lent mais résistant. Infecte par morsure.</p>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Armes</span>
+                            <span class="detail-value">Griffes zombie</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Slots</span>
+                            <span class="detail-value">Illimité</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Spécialité</span>
+                            <span class="detail-value">Résistance élevée</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="job-card zombie" data-category="zombie">
+                    <div class="job-header">
+                        <div class="job-icon">🏃‍♂️</div>
+                        <div class="job-title">
+                            <h3>Zombie Rapide</h3>
+                            <span class="job-salary">0\$/min</span>
+                        </div>
+                    </div>
+                    <div class="job-description">
+                        <p>Zombie agile et rapide, parfait pour les embuscades et la traque.</p>
+                    </div>
+                    <div class="job-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Armes</span>
+                            <span class="detail-value">Griffes acérées</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Slots</span>
+                            <span class="detail-value">6 maximum</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Spécialité</span>
+                            <span class="detail-value">Vitesse x2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="staff" class="staff-section">
+        <div class="container">
+            <h2 class="section-title">👥 Notre équipe</h2>
+            <div class="staff-grid">
+                <div class="staff-card owner">
+                    <div class="staff-avatar">
+                        <img src="https://via.placeholder.com/100x100/ff4444/ffffff?text=E" alt="Ethan">
+                        <div class="staff-badge owner-badge">OWNER</div>
+                    </div>
+                    <div class="staff-info">
+                        <h3>Ethan</h3>
+                        <p class="staff-role">Fondateur & Développeur</p>
+                        <p class="staff-description">Créateur du serveur, développeur principal et responsable de l'infrastructure technique.</p>
+                        <div class="staff-stats">
+                            <div class="stat">
+                                <span class="stat-number">100</span>
+                                <span class="stat-label">Points</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">24/7</span>
+                                <span class="stat-label">Disponibilité</span>
+                            </div>
+                        </div>
+                        <div class="staff-contact">
+                            <a href="#" class="contact-btn discord">Discord</a>
+                            <a href="#" class="contact-btn steam">Steam</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="staff-card admin">
+                    <div class="staff-avatar">
+                        <img src="https://via.placeholder.com/100x100/ff9800/ffffff?text=A" alt="Admin">
+                        <div class="staff-badge admin-badge">ADMIN</div>
+                    </div>
+                    <div class="staff-info">
+                        <h3>Recrutement ouvert</h3>
+                        <p class="staff-role">Administrateur</p>
+                        <p class="staff-description">Nous recherchons des administrateurs expérimentés pour rejoindre notre équipe.</p>
+                        <div class="recruitment-requirements">
+                            <ul>
+                                <li>Expérience DarkRP</li>
+                                <li>Maturité et sérieux</li>
+                                <li>Disponibilité régulière</li>
+                                <li>Connaissance ULX</li>
+                            </ul>
+                        </div>
+                        <div class="staff-contact">
+                            <a href="https://discord.gg/afterfall" class="contact-btn apply">Postuler</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="staff-card moderator">
+                    <div class="staff-avatar">
+                        <img src="https://via.placeholder.com/100x100/4caf50/ffffff?text=M" alt="Moderator">
+                        <div class="staff-badge mod-badge">MODERATEUR</div>
+                    </div>
+                    <div class="staff-info">
+                        <h3>Recrutement ouvert</h3>
+                        <p class="staff-role">Modérateur</p>
+                        <p class="staff-description">Rejoins notre équipe de modération pour maintenir l'ordre sur le serveur.</p>
+                        <div class="recruitment-requirements">
+                            <ul>
+                                <li>Connaissance des règles</li>
+                                <li>Esprit d'équipe</li>
+                                <li>Communication claire</li>
+                                <li>Patience et diplomatie</li>
+                            </ul>
+                        </div>
+                        <div class="staff-contact">
+                            <a href="https://discord.gg/afterfall" class="contact-btn apply">Postuler</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="leaderboard" class="leaderboard-section">
+        <div class="container">
+            <h2 class="section-title">🏆 Classements</h2>
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-tab="votes">Top Votes</button>
+                <button class="tab-btn" data-tab="staff-points">Staff Points</button>
+                <button class="tab-btn" data-tab="playtime">Temps de jeu</button>
+            </div>
+
+            <div class="leaderboard-content">
+                <div class="leaderboard-panel active" id="votes-panel">
+                    <div class="leaderboard-header">
+                        <h3>🗳️ Classement des votes</h3>
+                        <p>Votez toutes les 2 heures pour soutenir le serveur !</p>
+                        <a href="https://top-serveurs.net/garrys-mod/vote/afterfall-roleplay" class="vote-btn">
+                            <span>🗳️</span>
+                            Voter maintenant
+                        </a>
+                    </div>
+                    <div class="leaderboard-list" id="votesLeaderboard">
+                        <div class="leaderboard-item first">
+                            <div class="rank-badge gold">1</div>
+                            <div class="player-info">
+                                <div class="player-avatar">
+                                    <img src="https://via.placeholder.com/50x50/ffd700/000000?text=1" alt="Player 1">
+                                </div>
+                                <div class="player-details">
+                                    <span class="player-name">Joueur Exemple</span>
+                                    <span class="player-votes">125 votes</span>
+                                </div>
+                            </div>
+                            <div class="reward">20€ Boutique</div>
+                        </div>
+                        <div class="leaderboard-item second">
+                            <div class="rank-badge silver">2</div>
+                            <div class="player-info">
+                                <div class="player-avatar">
+                                    <img src="https://via.placeholder.com/50x50/c0c0c0/000000?text=2" alt="Player 2">
+                                </div>
+                                <div class="player-details">
+                                    <span class="player-name">Joueur 2</span>
+                                    <span class="player-votes">98 votes</span>
+                                </div>
+                            </div>
+                            <div class="reward">10€ Boutique</div>
+                        </div>
+                        <div class="leaderboard-item third">
+                            <div class="rank-badge bronze">3</div>
+                            <div class="player-info">
+                                <div class="player-avatar">
+                                    <img src="https://via.placeholder.com/50x50/cd7f32/000000?text=3" alt="Player 3">
+                                </div>
+                                <div class="player-details">
+                                    <span class="player-name">Joueur 3</span>
+                                    <span class="player-votes">76 votes</span>
+                                </div>
+                            </div>
+                            <div class="reward">5M€ en jeu</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="leaderboard-panel" id="staff-points-panel">
+                    <div class="leaderboard-header">
+                        <h3>⭐ Classement Staff</h3>
+                        <p>Les membres du staff les plus actifs</p>
+                    </div>
+                    <div class="leaderboard-list" id="staffLeaderboard">
+                        <div class="leaderboard-item first">
+                            <div class="rank-badge gold">1</div>
+                            <div class="player-info">
+                                <div class="player-avatar">
+                                    <img src="https://via.placeholder.com/50x50/ff4444/ffffff?text=E" alt="Ethan">
+                                </div>
+                                <div class="player-details">
+                                    <span class="player-name">Ethan</span>
+                                    <span class="player-votes">100 points</span>
+                                </div>
+                            </div>
+                            <div class="staff-badge-small owner-badge">OWNER</div>
+                        </div>
+                        <div class="leaderboard-item second">
+                            <div class="rank-badge silver">2</div>
+                            <div class="player-info">
+                                <div class="player-avatar">
+                                    <img src="https://via.placeholder.com/50x50/ff9800/ffffff?text=S" alt="Staff 2">
+                                </div>
+                                <div class="player-details">
+                                    <span class="player-name">Staff 2</span>
+                                    <span class="player-votes">85 points</span>
+                                </div>
+                            </div>
+                            <div class="staff-badge-small admin-badge">ADMIN</div>
+                        </div>
+                        <div class="leaderboard-item third">
+                            <div class="rank-badge bronze">3</div>
+                            <div class="player-info">
+                                <div class="player-avatar">
+                                    <img src="https://via.placeholder.com/50x50/4caf50/ffffff?text=S" alt="Staff 3">
+                                </div>
+                                <div class="player-details">
+                                    <span class="player-name">Staff 3</span>
+                                    <span class="player-votes">70 points</span>
+                                </div>
+                            </div>
+                            <div class="staff-badge-small mod-badge">MOD</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leaderboard-panel" id="playtime-panel">
+                    <div class="leaderboard-header">
+                        <h3>⏱️ Temps de jeu</h3>
+                        <p>Les joueurs les plus dévoués du serveur</p>
+                    </div>
+                    <div class="leaderboard-list" id="playtimeLeaderboard">
+                        <div class="leaderboard-item first">
+                            <div class="rank-badge gold">1</div>
+                            <div class="player-info">
+                                <div class="player-avatar">
+                                    <img src="https://via.placeholder.com/50x50/ffd700/000000?text=V" alt="Veteran">
+                                </div>
+                                <div class="player-details">
+                                    <span class="player-name">Vétéran Survivant</span>
+                                    <span class="player-votes">247h 32min</span>
+                                </div>
+                            </div>
+                            <div class="playtime-badge veteran">VÉTÉRAN</div>
+                        </div>
+                        <div class="leaderboard-item second">
+                            <div class="rank-badge silver">2</div>
+                            <div class="player-info">
+                                <div class="player-avatar">
+                                    <img src="https://via.placeholder.com/50x50/c0c0c0/000000?text=E" alt="Expert">
+                                </div>
+                                <div class="player-details">
+                                    <span class="player-name">Expert Zombie</span>
+                                    <span class="player-votes">198h 15min</span>
+                                </div>
+                            </div>
+                            <div class="playtime-badge expert">EXPERT</div>
+                        </div>
+                        <div class="leaderboard-item third">
+                            <div class="rank-badge bronze">3</div>
+                            <div class="player-info">
+                                <div class="player-avatar">
+                                    <img src="https://via.placeholder.com/50x50/cd7f32/000000?text=R" alt="Regular">
+                                </div>
+                                <div class="player-details">
+                                    <span class="player-name">Habitué RP</span>
+                                    <span class="player-votes">156h 42min</span>
+                                </div>
+                            </div>
+                            <div class="playtime-badge regular">HABITUÉ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="discord" class="discord-section">
+        <div class="container">
+            <div class="discord-widget">
+                <div class="discord-info">
+                    <h2>💬 Rejoins notre Discord</h2>
+                    <p>Connecte-toi avec la communauté AfterFall RP !</p>
+                    <div class="discord-features">
+                        <div class="feature">
+                            <span class="feature-icon">🎮</span>
+                            <span>Annonces serveur</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🎫</span>
+                            <span>Support 24/7</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🏆</span>
+                            <span>Événements exclusifs</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">💰</span>
+                            <span>Récompenses</span>
+                        </div>
+                    </div>
+                    <div class="discord-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="discordMembers">1,234</span>
+                            <span class="stat-label">Membres</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="discordOnline">567</span>
+                            <span class="stat-label">En ligne</span>
+                        </div>
+                    </div>
+                    <a href="https://discord.gg/afterfall" class="discord-join-btn">
+                        <span class="btn-icon">💬</span>
+                        Rejoindre le Discord
+                    </a>
+                </div>
+                <div class="discord-preview">
+                    <iframe src="https://discord.com/widget?id=VOTRE_DISCORD_ID&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-section">
+        <div class="container">
+            <h2 class="section-title">📰 Dernières actualités</h2>
+            <div class="news-grid">
+                <article class="news-card featured">
+                    <div class="news-image">
+                        <img src="https://via.placeholder.com/400x200/8b0000/ffffff?text=UPDATE" alt="Mise à jour">
+                        <div class="news-badge">MISE À JOUR</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">15 Novembre 2024</span>
+                            <span class="news-author">Par Ethan</span>
+                        </div>
+                        <h3>Mise à jour majeure v2.1</h3>
+                        <p>Nouveaux zombies, système d'infection amélioré et nouvelles maps disponibles ! Découvrez toutes les nouveautés.</p>
+                        <div class="news-tags">
+                            <span class="tag">Gameplay</span>
+                            <span class="tag">Zombies</span>
+                            <span class="tag">Maps</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image">
+                        <img src="https://via.placeholder.com/300x150/4caf50/ffffff?text=EVENT" alt="Événement">
+                        <div class="news-badge event">ÉVÉNEMENT</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">12 Novembre 2024</span>
+                            <span class="news-author">Par Staff</span>
+                        </div>
+                        <h3>Weekend Apocalypse</h3>
+                        <p>Double XP et récompenses spéciales ce weekend ! Participez à l'événement spécial Halloween prolongé.</p>
+                        <div class="news-tags">
+                            <span class="tag">Événement</span>
+                            <span class="tag">Récompenses</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image">
+                        <img src="https://via.placeholder.com/300x150/ff9800/ffffff?text=RECRUTEMENT" alt="Recrutement">
+                        <div class="news-badge recruitment">RECRUTEMENT</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">10 Novembre 2024</span>
+                            <span class="news-author">Par Ethan</span>
+                        </div>
+                        <h3>Recrutement Staff</h3>
+                        <p>Nous recherchons des modérateurs et administrateurs motivés pour rejoindre notre équipe !</p>
+                        <div class="news-tags">
+                            <span class="tag">Recrutement</span>
+                            <span class="tag">Staff</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="AfterFall RP">
+                        <span>AfterFall RP</span>
+                    </div>
+                    <p>Le meilleur serveur DarkRP Apocalypse sur Garry's Mod. 5 ans après la chute... seuls les survivants restent.</p>
+                    <div class="footer-social">
+                        <a href="https://discord.gg/afterfall" class="social-link discord">
+                            <span>💬</span>
+                        </a>
+                        <a href="#" class="social-link steam">
+                            <span>🎮</span>
+                        </a>
+                        <a href="#" class="social-link youtube">
+                            <span>📺</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#rules">Règlement</a></li>
+                        <li><a href="#jobs">Métiers</a></li>
+                        <li><a href="#staff">Équipe</a></li>
+                        <li><a href="https://afterfallrp.fr/shop">Boutique</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://discord.gg/afterfall">Discord Support</a></li>
+                        <li><a href="#tickets">Système de tickets</a></li>
+                        <li><a href="#bug-report">Signaler un bug</a></li>
+                        <li><a href="#suggestions">Suggestions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Informations serveur</h4>
+                    <div class="server-info-footer">
+                        <div class="info-item">
+                            <span class="info-label">IP:</span>
+                            <span class="info-value">82.120.26.78:27015</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Version:</span>
+                            <span class="info-value">DarkRP v2.1</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Slots:</span>
+                            <span class="info-value">32 joueurs max</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Uptime:</span>
+                            <span class="info-value">99.9%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 AfterFall RP. Tous droits réservés.</p>
+                    <div class="footer-bottom-links">
+                        <a href="/privacy">Politique de confidentialité</a>
+                        <a href="/terms">Conditions d'utilisation</a>
+                        <a href="/contact">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton retour en haut -->
+    <button class="back-to-top" id="backToTop">
+        <span>↑</span>
+    </button>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
